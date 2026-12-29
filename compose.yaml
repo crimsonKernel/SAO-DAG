@@ -1,0 +1,30 @@
+name: sao-dag
+services:
+  sao:
+    build: .
+    image: sao-dag:local
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file:
+      - .env
+    environment:
+      SAO_HOST: 0.0.0.0
+      SAO_PORT: "8787"
+      SAO_DATA_DIR: /data
+      SAO_CODEX_BIN: /usr/local/bin/codex
+      SAO_CODEX_HOME: /data/codex
+      SAO_ACCESS_TOKEN: ${SAO_ACCESS_TOKEN:?Set a random access token of at least 32 characters in .env}
+      SAO_ORIGIN: ${SAO_ORIGIN:?Set the public HTTPS origin without a trailing slash in .env}
+      SAO_SECURE_COOKIE: "1"
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - sao-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  sao-data:

@@ -1,0 +1,5 @@
+# Rename this file to Caddyfile and replace the hostname before deployment.
+# Caddy obtains and renews the public certificate automatically.
+sao.example.com {
+    reverse_proxy 127.0.0.1:8787
+}

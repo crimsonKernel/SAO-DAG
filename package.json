@@ -1,0 +1,15 @@
+{
+  "name": "sao-dag",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAO AI task dispatch and DAG workflow orchestration platform",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check lib/graph.mjs && node --check lib/store.mjs && node --check lib/runner.mjs && node --check lib/executors.mjs && node --check lib/workspace-content.mjs && node --check lib/project-roots.mjs",
+    "test": "node --test test/core.test.mjs test/http.test.mjs test/workspace-content.test.mjs test/project-roots.test.mjs test/migration.test.mjs"
+  }
+}
